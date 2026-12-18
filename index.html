@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE Command Center — BSCE Study Companion</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind theme colors & fonts -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#090d16',
+              900: '#0f1623',
+              800: '#162032',
+              700: '#1f2d45',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Subtle custom scrollbar for dark mode */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1f2d45; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Smooth tab panel transition */
+    .tab-panel {
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Engineering grid background texture for diagram containers */
+    .blueprint-grid {
+      background-color: #0b1120;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Custom range input styling */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body class="bg-surface-950 text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen flex flex-col md:flex-row">
+
+  <!-- Desktop Left Sidebar -->
+  <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-surface-900 border-r border-slate-800/80 z-30">
+    <!-- Brand Header -->
+    <div class="p-6 border-b border-slate-800/80">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <!-- Drafting Compass / Structural Icon -->
+          <svg class="w-6 h-6 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18M4 20l8-16 8 16M7.5 13h9" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-sm tracking-tight text-white leading-none">CE COMMAND</h1>
+          <p class="text-[11px] font-mono text-cyan-400 mt-1 tracking-wider">BSCE • 2ND YEAR</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 p-4 space-y-1.5" aria-label="Main navigation">
+      <button onclick="switchTab('mistakes')" data-nav="mistakes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-150">
+        <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <span>Mistake Log</span>
+      </button>
+
+      <button onclick="switchTab('beam')" data-nav="beam" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-150">
+        <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M5 12v4m14-4v4M12 4v6m0 0l-2-2m2 2l2-2M3 18l3-2 3 2 3-2 3 2 3-2 3 2" />
+        </svg>
+        <span>Beam Sandbox</span>
+      </button>
+
+      <button onclick="switchTab('study')" data-nav="study" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-150">
+        <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Study Command</span>
+      </button>
+
+      <button onclick="switchTab('vault')" data-nav="vault" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-150">
+        <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span>Formula Vault</span>
+      </button>
+    </nav>
+
+    <!-- Footer Note -->
+    <div class="p-4 border-t border-slate-800/80">
+      <div class="rounded-xl bg-surface-800/70 p-3 border border-slate-800">
+        <p class="text-[11px] font-mono text-slate-400">DATA STORAGE</p>
+        <p class="text-xs text-slate-300 mt-0.5">Saved locally on this device</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="md:hidden sticky top-0 z-20 bg-surface-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center">
+        <svg class="w-5 h-5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18M4 20l8-16 8 16M7.5 13h9" />
+        </svg>
+      </div>
+      <div>
+        <span class="font-extrabold text-sm tracking-tight text-white">CE COMMAND</span>
+        <span class="text-[10px] font-mono text-cyan-400 ml-1.5 px-1.5 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20">BSCE</span>
+      </div>
+    </div>
+    <span id="mobile-module-label" class="text-xs font-mono text-slate-400">Mistake Log</span>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-1 md:pl-64 pb-24 md:pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- ========================================================= -->
+      <!-- MODULE 1: MISTAKE LOG & CONCEPT-FIRST TRACKER (DEFAULT)   -->
+      <!-- ========================================================= -->
+      <section id="tab-mistakes" class="tab-panel space-y-6">
+        <!-- Header & Action -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-white">Mistake Log & Tracker</h2>
+            <p class="text-sm text-slate-400 mt-1">Log sign errors, missed steps, and concepts to lock them in before exams.</p>
+          </div>
+          <button onclick="toggleMistakeForm()" id="btn-toggle-form" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-cyan-500/15">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Log Mistake</span>
+          </button>
+        </div>
+
+        <!-- Summary Stats Row -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+          <div class="bg-surface-900 border border-slate-800 rounded-2xl p-4">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Total Logged</p>
+            <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">0</p>
+          </div>
+          <div class="bg-surface-900 border border-amber-500/30 rounded-2xl p-4">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-amber-400">Needs Review</p>
+            <p id="stat-review" class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400 mt-1">0</p>
+          </div>
+          <div class="bg-surface-900 border border-emerald-500/30 rounded-2xl p-4">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-400">Mastered</p>
+            <p id="stat-mastered" class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Add Mistake Form (Collapsible) -->
+        <form id="mistake-form" class="hidden bg-surface-900 border border-cyan-500/30 rounded-2xl p-5 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="font-bold text-white text-sm uppercase tracking-wider font-mono">New Problem Entry</h3>
+            <button type="button" onclick="toggleMistakeForm(false)" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded">Cancel</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Subject</label>
+              <select id="m-subject" required class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                <option value="Statics of Rigid Bodies">Statics of Rigid Bodies</option>
+                <option value="Differential Equations">Differential Equations</option>
+                <option value="Mechanics of Deformable Bodies">Mechanics of Deformable Bodies</option>
+                <option value="Dynamics">Dynamics</option>
+                <option value="Surveying">Surveying</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Topic / Problem Type</label>
+              <input id="m-topic" type="text" required placeholder="e.g. Method of Joints — Zero Force Member" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">What Went Wrong (Exact step or sign error)</label>
+            <textarea id="m-wrong" rows="2" required placeholder="e.g. Assumed tension on all members but forgot the negative sign when solving ΣFy = 0..." class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Fix / Rule to Remember</label>
+              <input id="m-fix" type="text" required placeholder="e.g. Always state CCW = (+) before writing ΣM equations." class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Status</label>
+              <select id="m-status" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                <option value="Needs Review">Needs Review</option>
+                <option value="Mastered">Mastered</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors">
+              Save Entry
+            </button>
+          </div>
+        </form>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <select id="filter-subject" onchange="renderMistakes()" class="bg-surface-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-400 sm:w-64">
+            <option value="ALL">All Subjects</option>
+            <option value="Statics of Rigid Bodies">Statics of Rigid Bodies</option>
+            <option value="Differential Equations">Differential Equations</option>
+            <option value="Mechanics of Deformable Bodies">Mechanics of Deformable Bodies</option>
+            <option value="Dynamics">Dynamics</option>
+            <option value="Surveying">Surveying</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <select id="filter-status" onchange="renderMistakes()" class="bg-surface-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-400 sm:w-48">
+            <option value="ALL">All Statuses</option>
+            <option value="Needs Review">Needs Review</option>
+            <option value="Mastered">Mastered</option>
+          </select>
+        </div>
+
+        <!-- Mistake Cards List -->
+        <div id="mistakes-list" class="grid grid-cols-1 gap-4"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 2: VISUAL BEAM & SFD/BMD SANDBOX                   -->
+      <!-- ========================================================= -->
+      <section id="tab-beam" class="tab-panel hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold tracking-tight text-white">Beam & SFD/BMD Sandbox</h2>
+          <p class="text-sm text-slate-400 mt-1">Simply supported beam (pin at x=0, roller at x=L). Instant reactions, shear, and bending moment diagrams.</p>
+        </div>
+
+        <!-- Controls Grid -->
+        <div class="bg-surface-900 border border-slate-800 rounded-2xl p-5 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Beam Length L -->
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">Beam Length, L (m)</label>
+              <input id="beam-L" type="number" step="0.5" min="1" max="50" value="6" oninput="updateBeam()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+
+            <!-- Uniform Load w -->
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">Distributed Load, w (kN/m)</label>
+              <input id="beam-w" type="number" step="1" min="0" max="500" value="10" oninput="updateBeam()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+
+            <!-- Point Load Toggle & P -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-mono text-slate-400">Point Load, P (kN)</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="beam-use-p" type="checkbox" checked onchange="togglePointLoadInputs()" class="accent-cyan-400 rounded" />
+                  <span class="text-[11px] font-mono text-cyan-400">Active</span>
+                </label>
+              </div>
+              <input id="beam-P" type="number" step="1" min="0" max="1000" value="20" oninput="updateBeam()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400 disabled:opacity-40" />
+            </div>
+
+            <!-- Point Load Position a -->
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">Position a from Left (m)</label>
+              <input id="beam-a" type="number" step="0.5" min="0" max="50" value="2" oninput="updateBeam()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400 disabled:opacity-40" />
+            </div>
+          </div>
+
+          <!-- Output Metrics Bar -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-800/80">
+            <div class="bg-surface-950 rounded-xl p-3.5 border border-slate-800">
+              <p class="text-[11px] font-mono text-slate-400">Reaction Ra (Pin)</p>
+              <p id="out-Ra" class="text-xl font-bold font-mono text-cyan-400 mt-0.5">0.00 kN</p>
+            </div>
+            <div class="bg-surface-950 rounded-xl p-3.5 border border-slate-800">
+              <p class="text-[11px] font-mono text-slate-400">Reaction Rb (Roller)</p>
+              <p id="out-Rb" class="text-xl font-bold font-mono text-cyan-400 mt-0.5">0.00 kN</p>
+            </div>
+            <div class="bg-surface-950 rounded-xl p-3.5 border border-slate-800">
+              <p class="text-[11px] font-mono text-slate-400">Max Shear |Vmax|</p>
+              <p id="out-Vmax" class="text-xl font-bold font-mono text-amber-400 mt-0.5">0.00 kN</p>
+            </div>
+            <div class="bg-surface-950 rounded-xl p-3.5 border border-slate-800">
+              <p class="text-[11px] font-mono text-slate-400">Max Moment Mmax</p>
+              <p id="out-Mmax" class="text-xl font-bold font-mono text-emerald-400 mt-0.5">0.00 kN·m</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stacked SVG Diagrams -->
+        <div class="space-y-4">
+          <!-- Free Body Diagram -->
+          <div class="blueprint-grid border border-slate-800 rounded-2xl p-4 overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400">1. Free Body Diagram (FBD)</span>
+              <span class="text-[11px] font-mono text-slate-500">Units: kN, m</span>
+            </div>
+            <svg id="svg-fbd" class="w-full h-auto block" viewBox="0 0 800 180"></svg>
+          </div>
+
+          <!-- Shear Force Diagram -->
+          <div class="blueprint-grid border border-slate-800 rounded-2xl p-4 overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">2. Shear Force Diagram (SFD)</span>
+              <span class="text-[11px] font-mono text-slate-500">V(x) in kN</span>
+            </div>
+            <svg id="svg-sfd" class="w-full h-auto block" viewBox="0 0 800 185"></svg>
+          </div>
+
+          <!-- Bending Moment Diagram -->
+          <div class="blueprint-grid border border-slate-800 rounded-2xl p-4 overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">3. Bending Moment Diagram (BMD)</span>
+              <span class="text-[11px] font-mono text-slate-500">M(x) in kN·m</span>
+            </div>
+            <svg id="svg-bmd" class="w-full h-auto block" viewBox="0 0 800 190"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 3: STUDY COMMAND (POMODORO & GRADE CALCULATOR)     -->
+      <!-- ========================================================= -->
+      <section id="tab-study" class="tab-panel hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold tracking-tight text-white">Study Command</h2>
+          <p class="text-sm text-slate-400 mt-1">Deep focus timer with audio chime and term grade target calculator.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Pomodoro Timer Card -->
+          <div class="bg-surface-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-6">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-white text-base">Pomodoro Timer</h3>
+                <span id="pomo-status-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">FOCUS</span>
+              </div>
+
+              <!-- Mode Buttons -->
+              <div class="grid grid-cols-3 gap-2 mb-6">
+                <button onclick="setPomoMode('focus')" id="pomo-btn-focus" class="pomo-mode-btn py-2 px-3 rounded-xl text-xs font-bold border transition-colors bg-cyan-500/15 border-cyan-400 text-cyan-300">Focus</button>
+                <button onclick="setPomoMode('short')" id="pomo-btn-short" class="pomo-mode-btn py-2 px-3 rounded-xl text-xs font-bold border transition-colors bg-surface-950 border-slate-800 text-slate-400 hover:text-white">Short Break</button>
+                <button onclick="setPomoMode('long')" id="pomo-btn-long" class="pomo-mode-btn py-2 px-3 rounded-xl text-xs font-bold border transition-colors bg-surface-950 border-slate-800 text-slate-400 hover:text-white">Long Break</button>
+              </div>
+
+              <!-- Big Countdown -->
+              <div class="text-center py-6 bg-surface-950 rounded-2xl border border-slate-800/80">
+                <div id="pomo-display" class="text-6xl sm:text-7xl font-extrabold font-mono tracking-tight text-white">25:00</div>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="space-y-4">
+              <div class="grid grid-cols-3 gap-3">
+                <button onclick="startPomo()" id="pomo-start" class="col-span-2 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-cyan-500/15">Start</button>
+                <button onclick="resetPomo()" class="py-3 rounded-xl bg-surface-800 hover:bg-slate-700 text-white font-semibold text-sm transition-colors border border-slate-700">Reset</button>
+              </div>
+
+              <!-- Custom Durations -->
+              <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800">
+                <div>
+                  <label class="block text-[10px] font-mono text-slate-400 uppercase mb-1">Focus (m)</label>
+                  <input id="pomo-dur-focus" type="number" min="1" max="120" value="25" onchange="updatePomoDurations()" class="w-full bg-surface-950 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-slate-400 uppercase mb-1">Short (m)</label>
+                  <input id="pomo-dur-short" type="number" min="1" max="60" value="5" onchange="updatePomoDurations()" class="w-full bg-surface-950 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-slate-400 uppercase mb-1">Long (m)</label>
+                  <input id="pomo-dur-long" type="number" min="1" max="60" value="15" onchange="updatePomoDurations()" class="w-full bg-surface-950 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grade Target Calculator Card -->
+          <div class="bg-surface-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-white text-base">Grade Target Calculator</h3>
+              <span class="text-[11px] font-mono text-slate-400">Term Weights (%)</span>
+            </div>
+
+            <!-- Editable Weights -->
+            <div class="grid grid-cols-3 gap-3 bg-surface-950 p-3 rounded-xl border border-slate-800">
+              <div>
+                <label class="block text-[10px] font-mono text-slate-400 mb-1">Prelim %</label>
+                <input id="g-w-prelim" type="number" value="30" min="0" max="100" oninput="calcGrade()" class="w-full bg-surface-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono text-slate-400 mb-1">Midterm %</label>
+                <input id="g-w-midterm" type="number" value="30" min="0" max="100" oninput="calcGrade()" class="w-full bg-surface-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono text-slate-400 mb-1">Finals %</label>
+                <input id="g-w-finals" type="number" value="40" min="0" max="100" oninput="calcGrade()" class="w-full bg-surface-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+            </div>
+
+            <!-- Current Scores -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Prelim Grade</label>
+                <input id="g-prelim" type="number" step="0.1" value="78" oninput="calcGrade()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Midterm Grade</label>
+                <input id="g-midterm" type="number" step="0.1" value="74" oninput="calcGrade()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+            </div>
+
+            <!-- Target Final Grade -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-medium text-slate-300">Target Final Grade</label>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setTargetGrade(75)" class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-800 hover:bg-slate-700 text-slate-300 border border-slate-700">75 Pass</button>
+                  <button type="button" onclick="setTargetGrade(88)" class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-800 hover:bg-slate-700 text-cyan-300 border border-slate-700">88 DL</button>
+                </div>
+              </div>
+              <input id="g-target" type="number" step="0.1" value="75" oninput="calcGrade()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+
+            <!-- Required Output Box -->
+            <div id="grade-result-box" class="bg-surface-950 border border-slate-800 rounded-2xl p-5 text-center space-y-2">
+              <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Required Finals Score</p>
+              <p id="g-required" class="text-4xl font-extrabold font-mono text-white">0.00</p>
+              <div id="g-badge" class="inline-block text-xs font-bold font-mono px-3 py-1 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 4: QUICK FORMULA VAULT & UNIT CONVERTER            -->
+      <!-- ========================================================= -->
+      <section id="tab-vault" class="tab-panel hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold tracking-tight text-white">Formula Vault & Unit Converter</h2>
+          <p class="text-sm text-slate-400 mt-1">Core BSCE equations with quick tips and an instant engineering unit converter.</p>
+        </div>
+
+        <!-- Engineering Unit Converter -->
+        <div class="bg-surface-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 class="font-bold text-white text-sm uppercase tracking-wider font-mono text-cyan-400">Unit Converter</h3>
+            <div class="flex flex-wrap gap-1.5" id="conv-categories">
+              <button onclick="setConvCategory('force')" data-cat="force" class="conv-cat-btn text-xs font-mono px-3 py-1.5 rounded-lg border transition-colors bg-cyan-500/15 border-cyan-400 text-cyan-300">Force</button>
+              <button onclick="setConvCategory('stress')" data-cat="stress" class="conv-cat-btn text-xs font-mono px-3 py-1.5 rounded-lg border transition-colors bg-surface-950 border-slate-800 text-slate-400 hover:text-white">Stress</button>
+              <button onclick="setConvCategory('moment')" data-cat="moment" class="conv-cat-btn text-xs font-mono px-3 py-1.5 rounded-lg border transition-colors bg-surface-950 border-slate-800 text-slate-400 hover:text-white">Moment</button>
+              <button onclick="setConvCategory('length')" data-cat="length" class="conv-cat-btn text-xs font-mono px-3 py-1.5 rounded-lg border transition-colors bg-surface-950 border-slate-800 text-slate-400 hover:text-white">Length</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-mono text-slate-400 mb-1">Value</label>
+              <input id="conv-val" type="number" step="any" value="10" oninput="runConversion()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono text-slate-400 mb-1">From</label>
+              <select id="conv-from" onchange="runConversion()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono text-slate-400 mb-1">To</label>
+              <select id="conv-to" onchange="runConversion()" class="w-full bg-surface-950 border border-slate-700 rounded-xl px-3 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+            </div>
+            <div class="bg-surface-950 border border-cyan-500/30 rounded-xl px-3.5 py-2.5">
+              <p class="text-[10px] font-mono text-cyan-400">Result</p>
+              <p id="conv-result" class="font-mono font-bold text-sm text-white truncate">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Formulas -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="formula-search" type="text" oninput="renderFormulas()" placeholder="Search formulas (e.g. bending, moment, integrating factor, shear)..." class="w-full bg-surface-900 border border-slate-800 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+        </div>
+
+        <!-- Formula Vault Accordion List -->
+        <div id="formulas-container" class="space-y-4"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-surface-900/95 backdrop-blur border-t border-slate-800 z-30 flex justify-around items-center px-2 py-2">
+    <button onclick="switchTab('mistakes')" data-nav="mistakes" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition-colors">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4" />
+      </svg>
+      <span>Log</span>
+    </button>
+    <button onclick="switchTab('beam')" data-nav="beam" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition-colors">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M5 12v4m14-4v4M12 4v6" />
+      </svg>
+      <span>Beam</span>
+    </button>
+    <button onclick="switchTab('study')" data-nav="study" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition-colors">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Study</span>
+    </button>
+    <button onclick="switchTab('vault')" data-nav="vault" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition-colors">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253" />
+      </svg>
+      <span>Vault</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-surface-800 border border-cyan-400/40 text-sm text-white shadow-2xl font-medium"></div>
+
+  <script>
+    /* =========================================================================
+       NAVIGATION & UTILITY
+    ========================================================================= */
+    const TAB_LABELS = {
+      mistakes: 'Mistake Log',
+      beam: 'Beam Sandbox',
+      study: 'Study Command',
+      vault: 'Formula Vault'
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      // Update Desktop Sidebar active styles
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tabId;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-150 ${
+          active
+            ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
+            : 'text-slate-400 hover:text-white hover:bg-surface-800/70 border border-transparent'
+        }`;
+      });
+
+      // Update Mobile Bottom Bar active styles
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tabId;
+        btn.className = `mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-medium transition-colors ${
+          active ? 'text-cyan-400 bg-cyan-500/10' : 'text-slate-400'
+        }`;
+      });
+
+      document.getElementById('mobile-module-label').textContent = TAB_LABELS[tabId];
+      if (tabId === 'beam') updateBeam();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    /* =========================================================================
+       MODULE 1: MISTAKE LOG & CONCEPT-FIRST TRACKER (localStorage)
+    ========================================================================= */
+    const STORAGE_KEY = 'ce_command_mistakes_v1';
+
+    const DEFAULT_MISTAKES = [
+      {
+        id: 'sample-1',
+        subject: 'Statics of Rigid Bodies',
+        topic: '2D Equilibrium — Sum of Moments (ΣM)',
+        wrong: 'Forgot to put a negative sign on clockwise (CW) moments when solving for the roller reaction at B.',
+        fix: 'Write the sign convention explicitly beside ΣM (e.g., ↺ +) before listing every force × perpendicular distance.',
+        status: 'Needs Review',
+        date: 'Dec 10'
+      },
+      {
+        id: 'sample-2',
+        subject: 'Differential Equations',
+        topic: 'Linear 1st-Order ODE — Integrating Factor',
+        wrong: 'Forgot to divide the entire equation by the leading coefficient a(x) before computing μ(x) = e^(∫P(x)dx).',
+        fix: 'Always rewrite into standard form dy/dx + P(x)y = Q(x) first, and check the sign inside P(x).',
+        status: 'Needs Review',
+        date: 'Dec 12'
+      },
+      {
+        id: 'sample-3',
+        subject: 'Mechanics of Deformable Bodies',
+        topic: 'Flexural / Bending Stress (σ = Mc / I)',
+        wrong: 'Plugged M in kN·m directly with c in mm and I in mm⁴, producing a stress value off by a factor of 10⁶.',
+        fix: 'Convert M to N·mm (multiply kN·m by 10⁶) so the final output is automatically in N/mm² = MPa.',
+        status: 'Mastered',
+        date: 'Dec 15'
+      }
+    ];
+
+    function loadMistakes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_MISTAKES));
+          return [...DEFAULT_MISTAKES];
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...DEFAULT_MISTAKES];
+      }
+    }
+
+    let mistakes = loadMistakes();
+
+    function saveMistakes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(mistakes));
+      } catch (e) {
+        console.warn('Could not save to localStorage');
+      }
+    }
+
+    function toggleMistakeForm(forceState) {
+      const form = document.getElementById('mistake-form');
+      if (typeof forceState === 'boolean') {
+        form.classList.toggle('hidden', !forceState);
+      } else {
+        form.classList.toggle('hidden');
+      }
+    }
+
+    document.getElementById('mistake-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entry = {
+        id: 'm-' + Date.now(),
+        subject: document.getElementById('m-subject').value,
+        topic: document.getElementById('m-topic').value.trim(),
+        wrong: document.getElementById('m-wrong').value.trim(),
+        fix: document.getElementById('m-fix').value.trim(),
+        status: document.getElementById('m-status').value,
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+      };
+      mistakes.unshift(entry);
+      saveMistakes();
+      e.target.reset();
+      toggleMistakeForm(false);
+      renderMistakes();
+      showToast('Mistake logged!');
+    });
+
+    function toggleMistakeStatus(id) {
+      const item = mistakes.find(m => m.id === id);
+      if (!item) return;
+      item.status = item.status === 'Mastered' ? 'Needs Review' : 'Mastered';
+      saveMistakes();
+      renderMistakes();
+    }
+
+    function deleteMistake(id) {
+      mistakes = mistakes.filter(m => m.id !== id);
+      saveMistakes();
+      renderMistakes();
+      showToast('Entry deleted');
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function renderMistakes() {
+      const fSub = document.getElementById('filter-subject').value;
+      const fStat = document.getElementById('filter-status').value;
+
+      // Update global summary stats
+      document.getElementById('stat-total').textContent = mistakes.length;
+      document.getElementById('stat-review').textContent = mistakes.filter(m => m.status === 'Needs Review').length;
+      document.getElementById('stat-mastered').textContent = mistakes.filter(m => m.status === 'Mastered').length;
+
+      const filtered = mistakes.filter(m => {
+        const matchSub = fSub === 'ALL' || m.subject === fSub;
+        const matchStat = fStat === 'ALL' || m.status === fStat;
+        return matchSub && matchStat;
+      });
+
+      const list = document.getElementById('mistakes-list');
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="bg-surface-900 border border-dashed border-slate-700 rounded-2xl p-10 text-center">
+            <p class="text-slate-400 text-sm">No mistakes match this filter. Keep logging problems as you review!</p>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(m => {
+        const isMastered = m.status === 'Mastered';
+        return `
+          <article class="bg-surface-900 border ${isMastered ? 'border-emerald-500/25' : 'border-amber-500/25'} rounded-2xl p-5 space-y-3 hover:border-slate-700 transition-colors">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-surface-800 text-cyan-300 border border-slate-700">${escapeHtml(m.subject)}</span>
+                  <span class="text-[11px] font-mono text-slate-500">${escapeHtml(m.date)}</span>
+                </div>
+                <h3 class="font-bold text-white text-base">${escapeHtml(m.topic)}</h3>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="toggleMistakeStatus('${m.id}')" class="text-xs font-mono font-bold px-3 py-1.5 rounded-full border transition-colors ${
+                  isMastered
+                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25'
+                    : 'bg-amber-500/15 text-amber-400 border-amber-500/30 hover:bg-amber-500/25'
+                }">
+                  ${isMastered ? '✓ Mastered' : 'Needs Review'}
+                </button>
+                <button onclick="deleteMistake('${m.id}')" title="Delete entry" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+              <div class="bg-surface-950 rounded-xl p-3 border border-rose-500/15">
+                <p class="text-[10px] font-mono uppercase tracking-wider text-rose-400 mb-1">What Went Wrong</p>
+                <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(m.wrong)}</p>
+              </div>
+              <div class="bg-surface-950 rounded-xl p-3 border border-emerald-500/15">
+                <p class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 mb-1">Fix / Rule to Remember</p>
+                <p class="text-sm text-slate-200 leading-relaxed font-medium">${escapeHtml(m.fix)}</p>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    /* =========================================================================
+       MODULE 2: VISUAL BEAM & SFD/BMD SANDBOX
+    ========================================================================= */
+    function togglePointLoadInputs() {
+      const enabled = document.getElementById('beam-use-p').checked;
+      document.getElementById('beam-P').disabled = !enabled;
+      document.getElementById('beam-a').disabled = !enabled;
+      updateBeam();
+    }
+
+    function updateBeam() {
+      const L = Math.max(1, parseFloat(document.getElementById('beam-L').value) || 6);
+      const w = Math.max(0, parseFloat(document.getElementById('beam-w').value) || 0);
+      const useP = document.getElementById('beam-use-p').checked;
+      const P = useP ? Math.max(0, parseFloat(document.getElementById('beam-P').value) || 0) : 0;
+      let a = useP ? (parseFloat(document.getElementById('beam-a').value) || 0) : L / 2;
+      a = Math.min(Math.max(0, a), L);
+
+      // Reactions for Simply Supported Beam (pin at 0, roller at L)
+      // ΣMA = 0: Rb*L - (w*L)*(L/2) - P*a = 0
+      const Rb = (w * L * L / 2 + P * a) / L;
+      const Ra = (w * L + P) - Rb;
+
+      // Sample V(x) and M(x) at high resolution
+      const N = 200;
+      const xs = [], vs = [], ms = [];
+      for (let i = 0; i <= N; i++) {
+        const x = (L * i) / N;
+        const v = Ra - w * x - (useP && x > a ? P : 0);
+        const m = Ra * x - (w * x * x) / 2 - (useP && x > a ? P * (x - a) : 0);
+        xs.push(x); vs.push(v); ms.push(m);
+      }
+
+      // Compute exact key values
+      let Mmax = Math.max(...ms, 0);
+      let MmaxX = xs[ms.indexOf(Mmax)];
+      // Check V=0 crossing due to distributed load
+      if (w > 0) {
+        const x0_left = Ra / w;
+        if (x0_left >= 0 && x0_left <= (useP ? a : L)) {
+          const m_cand = Ra * x0_left - (w * x0_left * x0_left) / 2;
+          if (m_cand > Mmax) { Mmax = m_cand; MmaxX = x0_left; }
+        }
+        const x0_right = (Ra - P) / w;
+        if (useP && x0_right >= a && x0_right <= L) {
+          const m_cand = Ra * x0_right - (w * x0_right * x0_right) / 2 - P * (x0_right - a);
+          if (m_cand > Mmax) { Mmax = m_cand; MmaxX = x0_right; }
+        }
+      }
+      if (useP && P > 0) {
+        const m_at_a = Ra * a - (w * a * a) / 2;
+        if (m_at_a > Mmax) { Mmax = m_at_a; MmaxX = a; }
+      }
+
+      const Vmax = Math.max(Math.abs(Ra), Math.abs(Rb), ...vs.map(Math.abs));
+
+      // Update metric cards
+      document.getElementById('out-Ra').textContent = `${Ra.toFixed(2)} kN`;
+      document.getElementById('out-Rb').textContent = `${Rb.toFixed(2)} kN`;
+      document.getElementById('out-Vmax').textContent = `${Vmax.toFixed(2)} kN`;
+      document.getElementById('out-Mmax').textContent = `${Mmax.toFixed(2)} kN·m`;
+
+      drawFBD(L, w, useP ? P : 0, a, Ra, Rb);
+      drawSFD(L, xs, vs, Ra, Rb, Vmax, useP && P > 0 ? a : null, w, P);
+      drawBMD(L, xs, ms, Mmax, MmaxX);
+    }
+
+    function drawFBD(L, w, P, a, Ra, Rb) {
+      const svg = document.getElementById('svg-fbd');
+      const padL = 80, padR = 80, W = 800, beamW = W - padL - padR, beamY = 105;
+      const sx = x => padL + (x / L) * beamW;
+      let out = '';
+
+      // Distributed Load Arrows
+      if (w > 0) {
+        const count = Math.min(18, Math.max(8, Math.round(L * 2)));
+        out += `<line x1="${padL}" y1="45" x2="${padL + beamW}" y2="45" stroke="#38bdf8" stroke-width="2" />`;
+        for (let i = 0; i <= count; i++) {
+          const x = padL + (beamW * i) / count;
+          out += `<line x1="${x}" y1="45" x2="${x}" y2="95" stroke="#38bdf8" stroke-width="1.5" />`;
+          out += `<polygon points="${x},98 ${x-3.5},89 ${x+3.5},89" fill="#38bdf8" />`;
+        }
+        out += `<text x="${W / 2}" y="35" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono" font-size="12" font-weight="700">w = ${w.toFixed(1)} kN/m</text>`;
+      }
+
+      // Point Load Arrow
+      if (P > 0) {
+        const px = sx(a);
+        const topY = w > 0 ? 18 : 30;
+        out += `<line x1="${px}" y1="${topY}" x2="${px}" y2="95" stroke="#f59e0b" stroke-width="3.5" />`;
+        out += `<polygon points="${px},98 ${px-6},84 ${px+6},84" fill="#f59e0b" />`;
+        out += `<text x="${px}" y="${topY - 4}" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono" font-size="12" font-weight="700">P = ${P.toFixed(1)} kN</text>`;
+      }
+
+      // Beam Bar
+      out += `<rect x="${padL}" y="${beamY - 6}" width="${beamW}" height="12" rx="3" fill="#e2e8f0" />`;
+
+      // Pin Support at Left
+      out += `<polygon points="${padL},${beamY+6} ${padL-14},${beamY+28} ${padL+14},${beamY+28}" fill="none" stroke="#22d3ee" stroke-width="2.5" />`;
+      out += `<line x1="${padL-20}" y1="${beamY+28}" x2="${padL+20}" y2="${beamY+28}" stroke="#22d3ee" stroke-width="2.5" />`;
+
+      // Roller Support at Right
+      const rx = padL + beamW;
+      out += `<circle cx="${rx}" cy="${beamY+17}" r="10" fill="none" stroke="#22d3ee" stroke-width="2.5" />`;
+      out += `<line x1="${rx-20}" y1="${beamY+28}" x2="${rx+20}" y2="${beamY+28}" stroke="#22d3ee" stroke-width="2.5" />`;
+
+      // Reaction Arrows & Labels
+      out += `<text x="${padL}" y="158" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="12" font-weight="700">Ra = ${Ra.toFixed(2)} kN</text>`;
+      out += `<text x="${rx}" y="158" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="12" font-weight="700">Rb = ${Rb.toFixed(2)} kN</text>`;
+
+      // Span Dimension Line
+      out += `<line x1="${padL}" y1="168" x2="${rx}" y2="168" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" />`;
+      out += `<text x="${W/2}" y="175" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="11">L = ${L} m</text>`;
+
+      svg.innerHTML = out;
+    }
+
+    function drawSFD(L, xs, vs, Ra, Rb, Vmax, aPos, w, P) {
+      const svg = document.getElementById('svg-sfd');
+      const padL = 80, padR = 80, W = 800, beamW = W - padL - padR, midY = 95, maxH = 62;
+      const scaleV = Vmax > 0 ? maxH / Vmax : 1;
+      const sx = x => padL + (x / L) * beamW;
+      const sy = v => midY - v * scaleV;
+
+      let points = `${sx(0)},${midY} `;
+      // Include jump explicitly at point load
+      for (let i = 0; i < xs.length; i++) {
+        if (aPos !== null && i > 0 && xs[i - 1] <= aPos && xs[i] > aPos) {
+          const vLeft = Ra - w * aPos;
+          const vRight = vLeft - P;
+          points += `${sx(aPos)},${sy(vLeft)} ${sx(aPos)},${sy(vRight)} `;
+        }
+        points += `${sx(xs[i])},${sy(vs[i])} `;
+      }
+      points += `${sx(L)},${midY}`;
+
+      let out = `
+        <line x1="${padL}" y1="${midY}" x2="${padL + beamW}" y2="${midY}" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4" />
+        <polygon points="${points}" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" />
+        <text x="${padL - 8}" y="${sy(Ra) + 4}" text-anchor="end" fill="#f59e0b" font-family="JetBrains Mono" font-size="11" font-weight="700">+${Ra.toFixed(1)}</text>
+        <text x="${padL + beamW + 8}" y="${sy(-Rb) + 4}" text-anchor="start" fill="#f59e0b" font-family="JetBrains Mono" font-size="11" font-weight="700">-${Rb.toFixed(1)}</text>
+        <text x="${padL - 8}" y="${midY + 4}" text-anchor="end" fill="#64748b" font-family="JetBrains Mono" font-size="10">0</text>
+      `;
+      svg.innerHTML = out;
+    }
+
+    function drawBMD(L, xs, ms, Mmax, MmaxX) {
+      const svg = document.getElementById('svg-bmd');
+      const padL = 80, padR = 80, W = 800, beamW = W - padL - padR, baseY = 152, maxH = 115;
+      const scaleM = Mmax > 0 ? maxH / Mmax : 1;
+      const sx = x => padL + (x / L) * beamW;
+      const sy = m => baseY - m * scaleM;
+
+      let points = `${sx(0)},${baseY} `;
+      for (let i = 0; i < xs.length; i++) {
+        points += `${sx(xs[i])},${sy(ms[i])} `;
+      }
+      points += `${sx(L)},${baseY}`;
+
+      const mx = sx(MmaxX);
+      const my = sy(Mmax);
+
+      let out = `
+        <line x1="${padL}" y1="${baseY}" x2="${padL + beamW}" y2="${baseY}" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4" />
+        <polygon points="${points}" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" />
+        <circle cx="${mx}" cy="${my}" r="4.5" fill="#10b981" stroke="#090d16" stroke-width="2" />
+        <text x="${mx}" y="${my - 10}" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="11" font-weight="700">Mmax = ${Mmax.toFixed(2)} kN·m</text>
+        <text x="${padL - 8}" y="${baseY + 4}" text-anchor="end" fill="#64748b" font-family="JetBrains Mono" font-size="10">0</text>
+      `;
+      svg.innerHTML = out;
+    }
+
+    /* =========================================================================
+       MODULE 3: POMODORO TIMER & GRADE TARGET CALCULATOR
+    ========================================================================= */
+    let pomoMode = 'focus';
+    let pomoRemaining = 25 * 60;
+    let pomoTimer = null;
+
+    function getPomoDuration(mode) {
+      const val = parseInt(document.getElementById(`pomo-dur-${mode}`).value, 10);
+      return (isNaN(val) || val < 1 ? 25 : val) * 60;
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.85);
+      } catch (e) { /* Audio not allowed */ }
+    }
+
+    function updatePomoDisplay() {
+      const m = Math.floor(pomoRemaining / 60).toString().padStart(2, '0');
+      const s = (pomoRemaining % 60).toString().padStart(2, '0');
+      document.getElementById('pomo-display').textContent = `${m}:${s}`;
+    }
+
+    function setPomoMode(mode) {
+      pausePomo();
+      pomoMode = mode;
+      pomoRemaining = getPomoDuration(mode);
+      updatePomoDisplay();
+
+      const labels = { focus: 'FOCUS', short: 'SHORT BREAK', long: 'LONG BREAK' };
+      document.getElementById('pomo-status-badge').textContent = labels[mode];
+
+      document.querySelectorAll('.pomo-mode-btn').forEach(btn => {
+        const isThis = btn.id === `pomo-btn-${mode}`;
+        btn.className = `pomo-mode-btn py-2 px-3 rounded-xl text-xs font-bold border transition-colors ${
+          isThis
+            ? 'bg-cyan-500/15 border-cyan-400 text-cyan-300'
+            : 'bg-surface-950 border-slate-800 text-slate-400 hover:text-white'
+        }`;
+      });
+    }
+
+    function updatePomoDurations() {
+      if (!pomoTimer) {
+        pomoRemaining = getPomoDuration(pomoMode);
+        updatePomoDisplay();
+      }
+    }
+
+    function startPomo() {
+      const btn = document.getElementById('pomo-start');
+      if (pomoTimer) {
+        pausePomo();
+        return;
+      }
+      btn.textContent = 'Pause';
+      btn.className = 'col-span-2 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition-colors';
+      pomoTimer = setInterval(() => {
+        if (pomoRemaining > 0) {
+          pomoRemaining--;
+          updatePomoDisplay();
+        } else {
+          pausePomo();
+          playChime();
+          showToast('Timer finished! Take a breather.');
+        }
+      }, 1000);
+    }
+
+    function pausePomo() {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      const btn = document.getElementById('pomo-start');
+      btn.textContent = 'Start';
+      btn.className = 'col-span-2 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-cyan-500/15';
+    }
+
+    function resetPomo() {
+      pausePomo();
+      pomoRemaining = getPomoDuration(pomoMode);
+      updatePomoDisplay();
+    }
+
+    function setTargetGrade(val) {
+      document.getElementById('g-target').value = val;
+      calcGrade();
+    }
+
+    function calcGrade() {
+      const wp = (parseFloat(document.getElementById('g-w-prelim').value) || 0) / 100;
+      const wm = (parseFloat(document.getElementById('g-w-midterm').value) || 0) / 100;
+      const wf = (parseFloat(document.getElementById('g-w-finals').value) || 0) / 100;
+
+      const gp = parseFloat(document.getElementById('g-prelim').value) || 0;
+      const gm = parseFloat(document.getElementById('g-midterm').value) || 0;
+      const target = parseFloat(document.getElementById('g-target').value) || 75;
+
+      const reqEl = document.getElementById('g-required');
+      const badge = document.getElementById('g-badge');
+
+      if (wf <= 0) {
+        reqEl.textContent = '—';
+        badge.textContent = 'Invalid Finals Weight';
+        badge.className = 'inline-block text-xs font-bold font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-400';
+        return;
+      }
+
+      const required = (target - (gp * wp + gm * wm)) / wf;
+      reqEl.textContent = required.toFixed(2);
+
+      if (required <= 0) {
+        badge.textContent = 'Target Already Secured!';
+        badge.className = 'inline-block text-xs font-bold font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      } else if (required <= 75) {
+        badge.textContent = 'Very Achievable';
+        badge.className = 'inline-block text-xs font-bold font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      } else if (required <= 90) {
+        badge.textContent = 'Solid Push Needed';
+        badge.className = 'inline-block text-xs font-bold font-mono px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30';
+      } else if (required <= 100) {
+        badge.textContent = 'High-Stakes Crunch';
+        badge.className = 'inline-block text-xs font-bold font-mono px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+      } else {
+        badge.textContent = 'Exceeds 100% — Adjust Target';
+        badge.className = 'inline-block text-xs font-bold font-mono px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
+      }
+    }
+
+    /* =========================================================================
+       MODULE 4: FORMULA VAULT & UNIT CONVERTER
+    ========================================================================= */
+    const CONV_UNITS = {
+      force: { N: 1, kN: 1000, lbf: 4.4482216, kip: 4448.2216 },
+      stress: { Pa: 1, kPa: 1000, MPa: 1e6, GPa: 1e9, psi: 6894.757, ksi: 6894757 },
+      moment: { 'N·m': 1, 'kN·m': 1000, 'N·mm': 0.001, 'kip·ft': 1355.818 },
+      length: { mm: 0.001, cm: 0.01, m: 1, in: 0.0254, ft: 0.3048 }
+    };
+
+    let currentConvCat = 'force';
+
+    function setConvCategory(cat) {
+      currentConvCat = cat;
+      document.querySelectorAll('.conv-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = `conv-cat-btn text-xs font-mono px-3 py-1.5 rounded-lg border transition-colors ${
+          active ? 'bg-cyan-500/15 border-cyan-400 text-cyan-300' : 'bg-surface-950 border-slate-800 text-slate-400 hover:text-white'
+        }`;
+      });
+
+      const units = Object.keys(CONV_UNITS[cat]);
+      const fromSel = document.getElementById('conv-from');
+      const toSel = document.getElementById('conv-to');
+      fromSel.innerHTML = units.map(u => `<option value="${u}">${u}</option>`).join('');
+      toSel.innerHTML = units.map(u => `<option value="${u}">${u}</option>`).join('');
+      if (units.length > 1) {
+        fromSel.selectedIndex = 1;
+        toSel.selectedIndex = 0;
+      }
+      runConversion();
+    }
+
+    function runConversion() {
+      const val = parseFloat(document.getElementById('conv-val').value);
+      const from = document.getElementById('conv-from').value;
+      const to = document.getElementById('conv-to').value;
+      if (isNaN(val)) {
+        document.getElementById('conv-result').textContent = '0';
+        return;
+      }
+      const map = CONV_UNITS[currentConvCat];
+      const base = val * map[from];
+      const result = base / map[to];
+      document.getElementById('conv-result').textContent =
+        Math.abs(result) >= 1e6 || (Math.abs(result) > 0 && Math.abs(result) < 1e-4)
+          ? result.toExponential(4)
+          : parseFloat(result.toFixed(6)).toString();
+    }
+
+    const FORMULAS = [
+      {
+        subject: 'Statics of Rigid Bodies',
+        items: [
+          { name: '2D Equilibrium Equations', eq: 'ΣFx = 0,  ΣFy = 0,  ΣM = 0', tip: 'Use for any rigid body at rest. Take ΣM at a pin to eliminate 2 unknowns immediately.' },
+          { name: 'Moment of a Force', eq: 'M = F × d⊥', tip: 'Always use the perpendicular distance from the pivot point to the line of action of F.' },
+          { name: 'Static Friction Limit', eq: 'F_max = μ_s · N', tip: 'Only valid when motion is impending. Otherwise, find F directly from equilibrium.' },
+          { name: 'Centroid of Composite Area', eq: 'x̄ = Σ(xᵢ Aᵢ) / ΣAᵢ', tip: 'Subtract holes/cutouts as negative areas.' }
+        ]
+      },
+      {
+        subject: 'Differential Equations',
+        items: [
+          { name: 'Linear 1st-Order ODE', eq: 'y\' + P(x)y = Q(x)  →  μ = e^(∫P(x)dx)', tip: 'Solution is y·μ = ∫Q(x)·μ dx + C. Divide by the leading coeff first!' },
+          { name: 'Separable ODE', eq: 'g(y) dy = f(x) dx', tip: 'Integrate both sides and never forget the constant + C.' },
+          { name: 'Exact Equation Test', eq: '∂M/∂y = ∂N/∂x', tip: 'For M(x,y)dx + N(x,y)dy = 0. If equal, find F(x,y) = C.' },
+          { name: '2nd-Order Homogeneous', eq: 'ar² + br + c = 0', tip: 'Real distinct → C₁e^(r₁x) + C₂e^(r₂x); Complex → e^(αx)(C₁cosβx + C₂sinβx).' }
+        ]
+      },
+      {
+        subject: 'Mechanics of Deformable Bodies',
+        items: [
+          { name: 'Normal Stress', eq: 'σ = P / A', tip: 'Use N/mm² to get MPa directly.' },
+          { name: 'Axial Deformation', eq: 'δ = (P · L) / (A · E)', tip: 'Keep P in N, L in mm, A in mm², and E in MPa (N/mm²) so δ is in mm.' },
+          { name: 'Flexural (Bending) Stress', eq: 'σ = (M · c) / I', tip: 'Convert M from kN·m to N·mm (×10⁶) when c is in mm and I is in mm⁴.' },
+          { name: 'Torsional Shear Stress', eq: 'τ = (T · r) / J', tip: 'For solid circle J = πd⁴/32; hollow circle J = π(D⁴ - d⁴)/32.' }
+        ]
+      }
+    ];
+
+    function renderFormulas() {
+      const q = document.getElementById('formula-search').value.trim().toLowerCase();
+      const container = document.getElementById('formulas-container');
+
+      const blocks = FORMULAS.map(group => {
+        const items = group.items.filter(it =>
+          !q ||
+          group.subject.toLowerCase().includes(q) ||
+          it.name.toLowerCase().includes(q) ||
+          it.eq.toLowerCase().includes(q) ||
+          it.tip.toLowerCase().includes(q)
+        );
+        if (items.length === 0) return '';
+
+        return `
+          <details open class="bg-surface-900 border border-slate-800 rounded-2xl overflow-hidden group">
+            <summary class="px-5 py-4 cursor-pointer flex items-center justify-between font-bold text-white select-none hover:bg-surface-800/60 transition-colors">
+              <span>${group.subject}</span>
+              <span class="text-xs font-mono text-cyan-400">${items.length} formulas</span>
+            </summary>
+            <div class="p-4 pt-1 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-slate-800/60">
+              ${items.map(it => `
+                <div class="bg-surface-950 border border-slate-800 rounded-xl p-4 space-y-2">
+                  <p class="text-xs font-semibold text-slate-300">${it.name}</p>
+                  <p class="font-mono text-sm font-bold text-cyan-300 bg-surface-900 px-3 py-2 rounded-lg border border-slate-800">${it.eq}</p>
+                  <p class="text-xs text-slate-400 leading-relaxed"><span class="text-amber-400 font-mono">TIP:</span> ${it.tip}</p>
+                </div>
+              `).join('')}
+            </div>
+          </details>`;
+      }).join('');
+
+      container.innerHTML = blocks || `<p class="text-center text-slate-500 text-sm py-8">No formulas match "${escapeHtml(q)}".</p>`;
+    }
+
+    /* =========================================================================
+       INIT
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('mistakes');
+      renderMistakes();
+      updateBeam();
+      calcGrade();
+      setConvCategory('force');
+      renderFormulas();
+    });
+  </script>
+</body>
+</html>
